@@ -3,6 +3,9 @@ name: Build Morphe YouTube
 on:
   workflow_call:
     outputs:
+      zulu:
+        description: "Zulu JDK version"
+        value: ${{ jobs.youtube_revanced.outputs.zulu }}
       cli:
         description: "Morphe CLI version"
         value: ${{ jobs.youtube_morphe.outputs.cli }}

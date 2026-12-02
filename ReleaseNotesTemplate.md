@@ -4,14 +4,6 @@
 
 ---
 
-### YouTube ReVanced
-* YouTube RevancedYoutube;
-* ReVanced CLI RevancedCli;
-* ReVanced Patches RevancedPatches;
-* ReVanced MicroG RevancedMicroG.
-
----
-
 ### YouTube Morphe
 * YouTube MorpheYoutube;
 * Morphe CLI MorpheCli;
