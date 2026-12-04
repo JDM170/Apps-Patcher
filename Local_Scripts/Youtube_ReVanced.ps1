@@ -42,7 +42,9 @@ $Parameters = @{
     UseBasicParsing = $true
     Verbose         = $true
 }
-$URL = ((Invoke-RestMethod @Parameters).assets | Where-Object -FilterScript {$_.content_type -eq "application/java-archive"}).browser_download_url
+$apiResult = Invoke-RestMethod @Parameters
+$URL = ($apiResult.assets | Where-Object -FilterScript {$_.content_type -eq "application/java-archive"}).browser_download_url | Select-Object -First 1
+$CLI_TAG = $apiResult.tag_name
 $Parameters = @{
     Uri             = $URL
     Outfile         = "$CurrentFolder\Youtube-ReVanced\revanced-cli.jar"
@@ -59,7 +61,9 @@ $Parameters = @{
     UseBasicParsing = $true
     Verbose         = $true
 }
-$URL = (Invoke-RestMethod @Parameters).download_url
+$apiResult = Invoke-RestMethod @Parameters
+$URL = $apiResult.download_url
+$PATCHES_TAG = $apiResult.version
 $Parameters = @{
     Uri             = $URL
     Outfile         = "$CurrentFolder\Youtube-ReVanced\revanced-patches.rvp"
@@ -106,7 +110,9 @@ $Parameters = @{
     UseBasicParsing = $true
     Verbose         = $true
 }
-$URL = (Invoke-RestMethod @Parameters).architecture."64bit".url
+$apiResult = Invoke-RestMethod @Parameters
+$URL = $apiResult.architecture."64bit".url
+$ZULU_TAG = $apiResult.version
 $Parameters = @{
     Uri             = $URL
     Outfile         = "$CurrentFolder\Youtube-ReVanced\jdk_windows-x64_bin.zip"
@@ -173,4 +179,11 @@ $Files = @(
 )
 Remove-Item -Path $Files -Recurse -Force
 
+Write-Host ""
+Write-Host "Youtube: $LatestSupported" -ForegroundColor Green
+Write-Host "Morphe CLI: $CLI_TAG" -ForegroundColor Green
+Write-Host "Morphe Patches: $PATCHES_TAG" -ForegroundColor Green
+Write-Host "Zulu JDK: $ZULU_TAG" -ForegroundColor Green
+
+Write-Host ""
 Write-Warning -Message "Latest available youtube-revanced.apk & microg.apk are ready in `"$CurrentFolder\Youtube-ReVanced`""

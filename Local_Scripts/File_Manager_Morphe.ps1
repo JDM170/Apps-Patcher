@@ -34,13 +34,15 @@ if (-not (Test-Path -Path "$CurrentFolder\FileManager-Morphe"))
 
 Write-Host "" -ForegroundColor Green
 Write-Host "Downloading Morphe CLI" -ForegroundColor Green
-# https://github.com/MorpheApp/morphe-cli
+# https://github.com/MorpheApp/morphe-desktop
 $Parameters = @{
     Uri             = "https://api.github.com/repos/MorpheApp/morphe-desktop/releases/latest"
     UseBasicParsing = $true
     Verbose         = $true
 }
-$URL = ((Invoke-RestMethod @Parameters).assets | Where-Object -FilterScript {$_.content_type -eq "application/java-archive"}).browser_download_url | Select-Object -First 1
+$apiResult = Invoke-RestMethod @Parameters
+$URL = ($apiResult.assets | Where-Object -FilterScript {$_.content_type -eq "application/java-archive"}).browser_download_url | Select-Object -First 1
+$CLI_TAG = $apiResult.tag_name
 $Parameters = @{
     Uri             = $URL
     Outfile         = "$CurrentFolder\FileManager-Morphe\morphe-cli.jar"
@@ -51,13 +53,17 @@ Invoke-RestMethod @Parameters
 
 Write-Host "" -ForegroundColor Green
 Write-Host "Downloading Morphe patches" -ForegroundColor Green
-# https://github.com/MorpheApp/morphe-patches
+# https://github.com/dieroboter/morphe-patches
+# https://github.com/JDM170/dieroboter-morphe-patches
 $Parameters = @{
-    Uri             = "https://api.github.com/repos/dieroboter/morphe-patches/releases/latest"
+    # Uri             = "https://api.github.com/repos/dieroboter/morphe-patches/releases/latest"
+    Uri             = "https://api.github.com/repos/JDM170/dieroboter-morphe-patches/releases/latest"
     UseBasicParsing = $true
     Verbose         = $true
 }
-$URL = ((Invoke-RestMethod @Parameters).assets | Where-Object -FilterScript {$_.content_type -eq "application/dash-patch+xml"}).browser_download_url
+$apiResult = Invoke-RestMethod @Parameters
+$URL = ($apiResult.assets | Where-Object -FilterScript {$_.content_type -eq "application/octet-stream"}).browser_download_url
+$PATCHES_TAG = $apiResult.tag_name
 $Parameters = @{
     Uri             = $URL
     Outfile         = "$CurrentFolder\FileManager-Morphe\morphe-patches.mpp"
@@ -80,7 +86,9 @@ $Parameters = @{
     UseBasicParsing = $true
     Verbose         = $true
 }
-$URL = (Invoke-RestMethod @Parameters).architecture."64bit".url
+$apiResult = Invoke-RestMethod @Parameters
+$URL = $apiResult.architecture."64bit".url
+$ZULU_TAG = $apiResult.version
 $Parameters = @{
     Uri             = $URL
     Outfile         = "$CurrentFolder\FileManager-Morphe\jdk_windows-x64_bin.zip"
@@ -124,6 +132,8 @@ Write-Host "Creating patched APK" -ForegroundColor Green
 & "$CurrentFolder\FileManager-Morphe\jdk\zulu*win_x64\bin\java.exe" `
 -jar "$CurrentFolder\FileManager-Morphe\morphe-cli.jar" patch `
 --patches "$CurrentFolder\FileManager-Morphe\morphe-patches.mpp" `
+--enable "Change installer source" `
+--enable "Disable Play Store updates" `
 --temporary-files-path "$CurrentFolder\FileManager-Morphe\Temp" `
 --out "$CurrentFolder\FileManager-Morphe\fmp-morphe.apk" `
 "$CurrentFolder\FileManager-Morphe\fmp.apk"
@@ -140,4 +150,11 @@ $Files = @(
 )
 Remove-Item -Path $Files -Recurse -Force
 
+Write-Host ""
+Write-Host "File Manager Plus: $LatestSupported" -ForegroundColor Green
+Write-Host "Morphe CLI: $CLI_TAG" -ForegroundColor Green
+Write-Host "dieroboter Patches: $PATCHES_TAG" -ForegroundColor Green
+Write-Host "Zulu JDK: $ZULU_TAG" -ForegroundColor Green
+
+Write-Host ""
 Write-Warning -Message "Latest available fmp-morphe.apk are ready in `"$CurrentFolder\FileManager-Morphe`""

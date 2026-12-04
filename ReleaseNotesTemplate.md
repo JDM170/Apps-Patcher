@@ -16,3 +16,17 @@
 * Reddit RedditTag;
 * Morphe CLI MorpheCli;
 * Morphe Patches MorphePatches.
+
+---
+
+### Avito Morphe
+* Avito AvitoMorphe;
+* Morphe CLI MorpheCli;
+* xob0t Patches MorphePatches.
+
+---
+
+### File Manager Plus Morphe
+* File Manager Plus FMMorphe;
+* Morphe CLI MorpheCli;
+* dieroboter Patches MorphePatches.

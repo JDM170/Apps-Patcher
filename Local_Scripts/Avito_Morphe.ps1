@@ -34,13 +34,15 @@ if (-not (Test-Path -Path "$CurrentFolder\Avito-Morphe"))
 
 Write-Host "" -ForegroundColor Green
 Write-Host "Downloading Morphe CLI" -ForegroundColor Green
-# https://github.com/MorpheApp/morphe-cli
+# https://github.com/MorpheApp/morphe-desktop
 $Parameters = @{
     Uri             = "https://api.github.com/repos/MorpheApp/morphe-desktop/releases/latest"
     UseBasicParsing = $true
     Verbose         = $true
 }
-$URL = ((Invoke-RestMethod @Parameters).assets | Where-Object -FilterScript {$_.content_type -eq "application/java-archive"}).browser_download_url | Select-Object -First 1
+$apiResult = Invoke-RestMethod @Parameters
+$URL = ($apiResult.assets | Where-Object -FilterScript {$_.content_type -eq "application/java-archive"}).browser_download_url | Select-Object -First 1
+$CLI_TAG = $apiResult.tag_name
 $Parameters = @{
     Uri             = $URL
     Outfile         = "$CurrentFolder\Avito-Morphe\morphe-cli.jar"
@@ -51,13 +53,15 @@ Invoke-RestMethod @Parameters
 
 Write-Host "" -ForegroundColor Green
 Write-Host "Downloading Morphe patches" -ForegroundColor Green
-# https://github.com/MorpheApp/morphe-patches
+# https://github.com/xob0t/morphe-patches
 $Parameters = @{
     Uri             = "https://api.github.com/repos/xob0t/morphe-patches/releases/latest"
     UseBasicParsing = $true
     Verbose         = $true
 }
-$URL = ((Invoke-RestMethod @Parameters).assets | Where-Object -FilterScript {$_.content_type -eq "application/dash-patch+xml"}).browser_download_url
+$apiResult = Invoke-RestMethod @Parameters
+$URL = ($apiResult.assets | Where-Object -FilterScript {$_.content_type -eq "application/dash-patch+xml"}).browser_download_url
+$PATCHES_TAG = $apiResult.tag_name
 $Parameters = @{
     Uri             = $URL
     Outfile         = "$CurrentFolder\Avito-Morphe\morphe-patches.mpp"
@@ -80,7 +84,9 @@ $Parameters = @{
     UseBasicParsing = $true
     Verbose         = $true
 }
-$URL = (Invoke-RestMethod @Parameters).architecture."64bit".url
+$apiResult = Invoke-RestMethod @Parameters
+$URL = $apiResult.architecture."64bit".url
+$ZULU_TAG = $apiResult.version
 $Parameters = @{
     Uri             = $URL
     Outfile         = "$CurrentFolder\Avito-Morphe\jdk_windows-x64_bin.zip"
@@ -140,4 +146,11 @@ $Files = @(
 )
 Remove-Item -Path $Files -Recurse -Force
 
+Write-Host ""
+Write-Host "Avito: $LatestSupported" -ForegroundColor Green
+Write-Host "Morphe CLI: $CLI_TAG" -ForegroundColor Green
+Write-Host "xob0t Patches: $PATCHES_TAG" -ForegroundColor Green
+Write-Host "Zulu JDK: $ZULU_TAG" -ForegroundColor Green
+
+Write-Host ""
 Write-Warning -Message "Latest available avito-morphe.apk are ready in `"$CurrentFolder\Avito-Morphe`""

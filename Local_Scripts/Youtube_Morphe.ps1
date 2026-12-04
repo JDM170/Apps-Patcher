@@ -41,7 +41,9 @@ $Parameters = @{
     UseBasicParsing = $true
     Verbose         = $true
 }
-$URL = ((Invoke-RestMethod @Parameters).assets | Where-Object -FilterScript {$_.content_type -eq "application/java-archive"}).browser_download_url | Select-Object -First 1
+$apiResult = Invoke-RestMethod @Parameters
+$URL = ($apiResult.assets | Where-Object -FilterScript {$_.content_type -eq "application/java-archive"}).browser_download_url | Select-Object -First 1
+$CLI_TAG = $apiResult.tag_name
 $Parameters = @{
     Uri             = $URL
     Outfile         = "$CurrentFolder\Youtube-Morphe\morphe-cli.jar"
@@ -58,7 +60,9 @@ $Parameters = @{
     UseBasicParsing = $true
     Verbose         = $true
 }
-$URL = ((Invoke-RestMethod @Parameters).assets | Where-Object -FilterScript {$_.content_type -eq "application/dash-patch+xml"}).browser_download_url
+$apiResult = Invoke-RestMethod @Parameters
+$URL = ($apiResult.assets | Where-Object -FilterScript {$_.content_type -eq "application/dash-patch+xml"}).browser_download_url
+$PATCHES_TAG = $apiResult.tag_name
 $Parameters = @{
     Uri             = $URL
     Outfile         = "$CurrentFolder\Youtube-Morphe\morphe-patches.mpp"
@@ -99,7 +103,9 @@ $Parameters = @{
     UseBasicParsing = $true
     Verbose         = $true
 }
-$URL = (Invoke-RestMethod @Parameters).architecture."64bit".url
+$apiResult = Invoke-RestMethod @Parameters
+$URL = $apiResult.architecture."64bit".url
+$ZULU_TAG = $apiResult.version
 $Parameters = @{
     Uri             = $URL
     Outfile         = "$CurrentFolder\Youtube-Morphe\jdk_windows-x64_bin.zip"
@@ -164,4 +170,11 @@ $Files = @(
 )
 Remove-Item -Path $Files -Recurse -Force
 
+Write-Host ""
+Write-Host "Youtube: $LatestSupported" -ForegroundColor Green
+Write-Host "Morphe CLI: $CLI_TAG" -ForegroundColor Green
+Write-Host "Morphe Patches: $PATCHES_TAG" -ForegroundColor Green
+Write-Host "Zulu JDK: $ZULU_TAG" -ForegroundColor Green
+
+Write-Host ""
 Write-Warning -Message "Latest available youtube-morphe.apk & microg.apk are ready in `"$CurrentFolder\Youtube-Morphe`""
