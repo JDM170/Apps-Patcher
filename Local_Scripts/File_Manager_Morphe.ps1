@@ -62,7 +62,7 @@ $Parameters = @{
     Verbose         = $true
 }
 $apiResult = Invoke-RestMethod @Parameters
-$URL = ($apiResult.assets | Where-Object -FilterScript {$_.content_type -eq "application/octet-stream"}).browser_download_url
+$URL = ($apiResult.assets | Where-Object -FilterScript {$_.content_type -eq "application/dash-patch+xml"}).browser_download_url
 $PATCHES_TAG = $apiResult.tag_name
 $Parameters = @{
     Uri             = $URL
