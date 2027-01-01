@@ -29,4 +29,4 @@
 ### File Manager Plus Morphe
 * File Manager Plus FMMorphe;
 * Morphe CLI MorpheCli;
-* dieroboter Patches MorphePatches.
+* dieroboter-JDM170 Patches MorphePatches.
