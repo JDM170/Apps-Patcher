@@ -81,6 +81,7 @@ $Parameters = @{
 }
 $apiResult = Invoke-RestMethod @Parameters
 $URL = ($apiResult.assets | Where-Object -FilterScript {$_.name -eq "microg-$($apiResult.tag_name).apk"}).browser_download_url
+$MICROG_TAG = $apiResult.tag_name
 $Parameters = @{
     Uri             = $URL
     Outfile         = "$CurrentFolder\Youtube-Morphe\microg.apk"
@@ -174,6 +175,7 @@ Write-Host ""
 Write-Host "Youtube: $LatestSupported" -ForegroundColor Green
 Write-Host "Morphe CLI: $CLI_TAG" -ForegroundColor Green
 Write-Host "Morphe Patches: $PATCHES_TAG" -ForegroundColor Green
+Write-Host "Morphe MicroG: $MICROG_TAG" -ForegroundColor Green
 Write-Host "Zulu JDK: $ZULU_TAG" -ForegroundColor Green
 
 Write-Host ""
