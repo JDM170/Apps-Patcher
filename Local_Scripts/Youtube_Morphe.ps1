@@ -73,9 +73,9 @@ Invoke-RestMethod @Parameters
 
 Write-Host "" -ForegroundColor Green
 Write-Host "Downloading Morphe MicroG" -ForegroundColor Green
-# https://github.com/MorpheApp/MicroG-RE
+# https://github.com/MorpheApp/morphe-microg
 $Parameters = @{
-    Uri             = "https://api.github.com/repos/MorpheApp/MicroG-RE/releases/latest"
+    Uri             = "https://api.github.com/repos/MorpheApp/morphe-microg/releases/latest"
     UseBasicParsing = $true
     Verbose         = $true
 }

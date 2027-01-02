@@ -6,7 +6,7 @@ Build packages (.apk) easily than ever using latest ReVanced & Morphe patches an
 ## Usage
 
 ### Locally
-* To build YouTube or Reddit locally you need just to run [`Youtube_ReVanced.ps1`](https://github.com/JDM170/Apps-Patcher/blob/main/Local_Scripts/Youtube_ReVanced.ps1) OR [`Youtube_Morphe.ps1`](https://github.com/JDM170/Apps-Patcher/blob/main/Local_Scripts/Youtube_Morphe.ps1) OR [`Reddit.ps1`](https://github.com/JDM170/Apps-Patcher/blob/main/Local_Scripts/Reddit.ps1) via PowerShell;
+* To build YouTube or Reddit locally you need just to run [`Youtube_Morphe.ps1`](https://github.com/JDM170/Apps-Patcher/blob/main/Local_Scripts/Youtube_Morphe.ps1) OR [`Reddit.ps1`](https://github.com/JDM170/Apps-Patcher/blob/main/Local_Scripts/Reddit.ps1) via PowerShell;
 * All patches except the followings applied to Youtube:
   * Custom branding
   * Change header
@@ -32,7 +32,6 @@ Every 1st of the month, releases are created automatically according to the sche
 Release notes are generated dynamically using the [ReleaseNotesTemplate.md](https://github.com/JDM170/Apps-Patcher/blob/main/ReleaseNotesTemplate.md) template.
 
 The release will contain three files:
-* `Youtube-ReVanced.zip` - `youtube-revanced.apk`, `microg.apk` and `microg-hw.apk` (for Huawei devices);
 * `Youtube-Morphe.zip` - `youtube-morphe.apk` and `microg.apk`;
 * `reddit.apk`.
 
@@ -40,6 +39,8 @@ The release will contain three files:
 * [farag2 main repository](https://github.com/farag2/YouTube-Patcher)
 * [APKPure](https://apkpure.net)
 * [APKMirror](https://apkmirror.com)
+* [AngleSharp](https://github.com/AngleSharp/AngleSharp)
+* [Selenium](https://github.com/SeleniumHQ/selenium)
 * [Zulu JDK](https://github.com/ScoopInstaller/Java)
 * [APKEditor](https://github.com/REAndroid/APKEditor)
 * [ReVanced CLI](https://github.com/revanced/revanced-cli)
@@ -47,6 +48,6 @@ The release will contain three files:
 * [ReVanced MicroG](https://github.com/ReVanced/GmsCore)
 * [Morphe CLI](https://github.com/MorpheApp/morphe-cli)
 * [Morphe Patches](https://github.com/MorpheApp/morphe-patches)
-* [Morphe MicroG](https://github.com/MorpheApp/MicroG-RE)
-* [AngleSharp](https://github.com/AngleSharp/AngleSharp)
-* [Selenium](https://github.com/SeleniumHQ/selenium)
+* [Morphe MicroG](https://github.com/MorpheApp/morphe-microg)
+* [dieroboter Patches](https://github.com/dieroboter/morphe-patches)
+* [dieroboter-JDM170 Patches](https://github.com/JDM170/dieroboter-morphe-patches)

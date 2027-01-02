@@ -4,7 +4,7 @@
 
 ---
 
-### YouTube Morphe
+### YouTube
 * YouTube MorpheYoutube;
 * Morphe CLI MorpheCli;
 * Morphe Patches MorphePatches;
@@ -12,21 +12,21 @@
 
 ---
 
-### Reddit Morphe
+### Reddit
 * Reddit RedditTag;
 * Morphe CLI MorpheCli;
 * Morphe Patches MorphePatches.
 
 ---
 
-### Avito Morphe
+### Avito
 * Avito AvitoMorphe;
 * Morphe CLI MorpheCli;
 * xob0t Patches MorphePatches.
 
 ---
 
-### File Manager Plus Morphe
+### File Manager Plus
 * File Manager Plus FMMorphe;
 * Morphe CLI MorpheCli;
 * dieroboter-JDM170 Patches MorphePatches.
